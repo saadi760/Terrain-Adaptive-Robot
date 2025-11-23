@@ -1,0 +1,501 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/UnevenTerrain.proto"
+
+WorldInfo {
+  info [
+    "Terrain Adaptation Robot - University of Debrecen"
+    "Student: Saad Bin"
+    "Phase 2: Enhanced Terrain Adaptation"
+    "Features: Long hills, early wall detection, IMU calibration"
+  ]
+  title "Terrain Adaptation - Enhanced Sandy Hills"
+  basicTimeStep 16
+  FPS 30
+  contactProperties [
+    ContactProperties {
+      material1 "rubber"
+      material2 "sand"
+      coulombFriction [
+        0.72
+      ]
+      bounce 0.06
+      softERP 0.38
+      softCFM 0.014
+    }
+  ]
+}
+Viewpoint {
+  orientation 0.30136216400476473 -0.32477236218024036 -0.8964952642765227 4.149343704200897
+  position 18.00087566490963 -21.942593310460133 31.800892137696614
+  follow "adaptive_robot"
+  followSmoothness 0.4
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+UnevenTerrain {
+  name "sandy_terrain"
+  size 20 20 1
+  xDimension 65
+  yDimension 40
+  appearance PBRAppearance {
+    baseColor 0.84 0.74 0.54
+    roughness 0.92
+  }
+  randomSeed 42
+  flatCenter TRUE
+  flatBounds TRUE
+  perlinNOctaves 4
+}
+Robot {
+  translation 8.748931471838914 9.290645145279193 0.06742881258929691
+  rotation 0.007869786613651798 0.019516091602277807 0.9997785697979464 -2.407025307179586
+  children [
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1384.5162893963857
+        axis 0 1 0
+        anchor 0.06 0.07 0
+        dampingConstant 0.45
+        staticFriction 0.18
+      }
+      device [
+        RotationalMotor {
+          name "wheel1"
+          maxVelocity 20
+          maxTorque 6.5
+        }
+        PositionSensor {
+          name "ps1"
+        }
+      ]
+      endPoint Solid {
+        translation 0.06 0.07 0
+        rotation 0.3328804255366315 0.666778582482606 -0.6667810317015909 2.4989090910913583
+        children [
+          DEF WHEEL_SHAPE Shape {
+            appearance PBRAppearance {
+              baseColor 0.1 0.1 0.1
+              roughness 0.85
+              metalness 0.05
+            }
+            geometry Cylinder {
+              height 0.04
+              radius 0.045
+            }
+          }
+        ]
+        name "wheel1"
+        contactMaterial "rubber"
+        boundingObject USE WHEEL_SHAPE
+        physics Physics {
+          density -1
+          mass 0.22
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1390.4300353355416
+        axis 0 1 0
+        anchor 0.06 -0.07 0
+        dampingConstant 0.45
+        staticFriction 0.18
+      }
+      device [
+        RotationalMotor {
+          name "wheel2"
+          maxVelocity 20
+          maxTorque 6.5
+        }
+        PositionSensor {
+          name "ps2"
+        }
+      ]
+      endPoint Solid {
+        translation 0.06 -0.07 0
+        rotation -0.47176362792103504 -0.6234726231670451 0.6234749133140701 4.023198693212194
+        children [
+          USE WHEEL_SHAPE
+        ]
+        name "wheel2"
+        contactMaterial "rubber"
+        boundingObject USE WHEEL_SHAPE
+        physics Physics {
+          density -1
+          mass 0.22
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1384.4241355517279
+        axis 0 1 0
+        anchor -0.06 0.07 0
+        dampingConstant 0.45
+        staticFriction 0.18
+      }
+      device [
+        RotationalMotor {
+          name "wheel3"
+          maxVelocity 20
+          maxTorque 6.5
+        }
+        PositionSensor {
+          name "ps3"
+        }
+      ]
+      endPoint Solid {
+        translation -0.06 0.07 0
+        rotation 0.3671396358596749 0.6577253643020755 -0.6577277802666748 2.4378717358308695
+        children [
+          USE WHEEL_SHAPE
+        ]
+        name "wheel3"
+        contactMaterial "rubber"
+        boundingObject USE WHEEL_SHAPE
+        physics Physics {
+          density -1
+          mass 0.22
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position 1390.399321658739
+        axis 0 1 0
+        anchor -0.06 -0.07 0
+        dampingConstant 0.45
+        staticFriction 0.18
+      }
+      device [
+        RotationalMotor {
+          name "wheel4"
+          maxVelocity 20
+          maxTorque 6.5
+        }
+        PositionSensor {
+          name "ps4"
+        }
+      ]
+      endPoint Solid {
+        translation -0.06 -0.07 0
+        rotation -0.48348019202081616 -0.6189685328599037 0.6189708064624478 4.042279049118485
+        children [
+          USE WHEEL_SHAPE
+        ]
+        name "wheel4"
+        contactMaterial "rubber"
+        boundingObject USE WHEEL_SHAPE
+        physics Physics {
+          density -1
+          mass 0.22
+        }
+      }
+    }
+    DEF CHASSIS Pose {
+      translation 0 0 0.02
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.55 0.25
+            roughness 0.6
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.16 0.11 0.05
+          }
+        }
+      ]
+    }
+    InertialUnit {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.15 0.35 0.95
+            roughness 0.3
+            metalness 0.4
+          }
+          geometry Box {
+            size 0.032 0.032 0.009
+          }
+        }
+      ]
+      name "imu"
+      noise 0.0001
+    }
+    GPS {
+      translation 0 0 0.068
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.15 0.95 0.35
+            roughness 0.4
+            metalness 0.15
+          }
+          geometry Box {
+            size 0.024 0.024 0.01
+          }
+        }
+      ]
+      accuracy 0.01
+    }
+    Gyro {
+      translation 0 0 0.055
+    }
+    Accelerometer {
+      translation 0 0 0.055
+      name "accel"
+      lookupTable [
+        -39.24 -39.24 0
+        39.24 39.24 0
+      ]
+    }
+    DistanceSensor {
+      translation 0.085 0.038 0.02
+      rotation 0 0 1 0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.12 0.12 0.12
+            roughness 0.5
+            metalness 0.3
+          }
+          geometry Box {
+            size 0.018 0.028 0.018
+          }
+        }
+      ]
+      name "ds_left"
+      lookupTable [
+        0 0 0
+        0.05 50 0
+        0.15 150 0
+        0.35 350 0
+        0.6 600 0.01
+        1 1000 0.03
+      ]
+      type "infra-red"
+      numberOfRays 13
+      aperture 0.55
+    }
+    DistanceSensor {
+      translation 0.085 -0.038 0.02
+      rotation 0 0 1 -0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.12 0.12 0.12
+            roughness 0.5
+            metalness 0.3
+          }
+          geometry Box {
+            size 0.018 0.028 0.018
+          }
+        }
+      ]
+      name "ds_right"
+      lookupTable [
+        0 0 0
+        0.05 50 0
+        0.15 150 0
+        0.35 350 0
+        0.6 600 0.01
+        1 1000 0.03
+      ]
+      type "infra-red"
+      numberOfRays 13
+      aperture 0.55
+    }
+  ]
+  name "adaptive_robot"
+  boundingObject Pose {
+    translation 0 0 0.02
+    children [
+      Box {
+        size 0.16 0.11 0.05
+      }
+    ]
+  }
+  physics Physics {
+    density -1
+    mass 2.75
+    centerOfMass [
+      0 0 -0.025
+    ]
+    inertiaMatrix [
+      0.015 0.022 0.013
+      0 0 0
+    ]
+    damping Damping {
+      linear 0.15
+      angular 0.12
+    }
+  }
+  controller "terrain_adaptation"
+}
+Solid {
+  translation 4.49717836860625 1.5004885256948135 0.41939111054416095
+  rotation 0.8909999255664827 -0.37549712298812216 -0.2551882506467836 0.013008382585820634
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.55 0.5 0.45
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 1 0.8 0.7
+      }
+    }
+  ]
+  name "obstacle_1"
+  boundingObject Box {
+    size 1 0.8 0.7
+  }
+  physics Physics {
+    density -1
+    mass 90
+  }
+  linearVelocity -4.8720139949719125e-05 7.178278863752989e-05 -2.597350004155522e-05
+  angularVelocity 7.161918312787999e-05 1.9537061439458043e-05 -0.00019273990582166438
+}
+Solid {
+  translation -5.473207035960279 -2.7584337887711268 0.5225887328505485
+  rotation 0.6093014983381688 -0.7800583387645358 0.14233998822107224 0.024352942458779694
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.48 0.43
+        roughness 1
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.9
+        radius 0.6
+      }
+    }
+  ]
+  name "obstacle_2"
+  boundingObject Cylinder {
+    height 0.9
+    radius 0.6
+  }
+  physics Physics {
+    density -1
+    mass 80
+  }
+  linearVelocity -0.0023157040036846776 3.9626452137555765e-05 -0.004763272984981507
+  angularVelocity 0.0008423711969495554 -0.005177615879905897 -0.0004035621381674874
+}
+Solid {
+  translation 3.1977902358855586 -6.809016871551937 0.38393621865664523
+  rotation 0.9758793713334438 -0.2183030655785243 -0.0017955959625974426 0.02916025691076538
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.48 0.47 0.42
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.9 1.1 0.7
+      }
+    }
+  ]
+  name "obstacle_3"
+  boundingObject Box {
+    size 0.9 1.1 0.7
+  }
+  physics Physics {
+    density -1
+    mass 75
+  }
+  linearVelocity -6.55443092497581e-06 5.582667052234804e-05 -2.2005566289887042e-06
+  angularVelocity -9.390956788145248e-06 -2.0369079667419075e-06 -1.79461182870141e-07
+}
+Solid {
+  translation -9.75 0 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.7 0.65 0.55
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.5 22 1.2
+      }
+    }
+  ]
+  name "wall_left"
+  boundingObject Box {
+    size 0.5 22 1.2
+  }
+  locked TRUE
+}
+Solid {
+  translation 9.75 0 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.7 0.65 0.55
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.5 22 1.2
+      }
+    }
+  ]
+  name "wall_right"
+  boundingObject Box {
+    size 0.5 22 1.2
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 -9.75 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.7 0.65 0.55
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 22 0.5 1.2
+      }
+    }
+  ]
+  name "wall_front"
+  boundingObject Box {
+    size 22 0.5 1.2
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 9.75 0.6
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.7 0.65 0.55
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 22 0.5 1.2
+      }
+    }
+  ]
+  name "wall_back"
+  boundingObject Box {
+    size 22 0.5 1.2
+  }
+  locked TRUE
+}
